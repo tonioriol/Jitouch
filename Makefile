@@ -1,4 +1,6 @@
-BUILD_DIR := build
+# .noindex keeps Spotlight from offering built copies of Jitouch.app, which
+# would run next to the installed one when opened by name.
+BUILD_DIR := build.noindex
 APP := $(BUILD_DIR)/app/Build/Products/Release/Jitouch.app
 PANE := $(BUILD_DIR)/pane/Build/Products/Release/Jitouch.prefPane
 ZIP := $(BUILD_DIR)/Jitouch.prefPane.zip
@@ -29,6 +31,7 @@ pane: app
 	ditto $(APP) prefpane/Jitouch.app
 	xcodebuild -project prefpane/Jitouch.xcodeproj -scheme Jitouch -configuration Release -destination 'generic/platform=macOS' \
 		-derivedDataPath $(BUILD_DIR)/pane $(XCODEBUILD_FLAGS) build
+	rm -rf prefpane/Jitouch.app
 	codesign --verify --deep --strict $(PANE)
 
 test:

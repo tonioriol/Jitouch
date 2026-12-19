@@ -91,7 +91,7 @@ jobs:
 
       - name: Check minimum macOS
         run: |
-          PANE=build/pane/Build/Products/Release/Jitouch.prefPane
+          PANE=build.noindex/pane/Build/Products/Release/Jitouch.prefPane
           APP=$PANE/Contents/Resources/Jitouch.app
           for plist in $PANE/Contents/Info.plist $APP/Contents/Info.plist \
               $APP/Contents/Frameworks/Sparkle.framework/Resources/Info.plist; do
@@ -110,9 +110,9 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
         run: |
-          xcrun notarytool submit build/Jitouch.prefPane.zip --wait \
+          xcrun notarytool submit build.noindex/Jitouch.prefPane.zip --wait \
             --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD"
-          xcrun stapler staple build/pane/Build/Products/Release/Jitouch.prefPane
+          xcrun stapler staple build.noindex/pane/Build/Products/Release/Jitouch.prefPane
           make zip-only
 
       - name: Sign the update and write the appcast
@@ -122,8 +122,8 @@ jobs:
           printf '%s' "$SPARKLE_ED_PRIVATE_KEY" > "$RUNNER_TEMP/ed25519.key"
           make appcast ED_KEY_FILE="$RUNNER_TEMP/ed25519.key"
           rm "$RUNNER_TEMP/ed25519.key"
-          grep -q "<sparkle:version>$VERSION</sparkle:version>" build/release/appcast.xml
-          ! grep -q "<sparkle:hardwareRequirements>" build/release/appcast.xml
+          grep -q "<sparkle:version>$VERSION</sparkle:version>" build.noindex/release/appcast.xml
+          ! grep -q "<sparkle:hardwareRequirements>" build.noindex/release/appcast.xml
 
       - name: Push release commit and tag
         run: git push --atomic origin HEAD:main "v$VERSION"
@@ -134,7 +134,7 @@ jobs:
         run: |
           cog changelog --at "v$VERSION" > "$RUNNER_TEMP/notes.md"
           gh release create "v$VERSION" --title "Jitouch $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
-            "build/release/Jitouch-$VERSION.prefPane.zip" build/release/appcast.xml
+            "build.noindex/release/Jitouch-$VERSION.prefPane.zip" build.noindex/release/appcast.xml
 
       - name: Remove signing keychain
         if: always()

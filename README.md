@@ -41,7 +41,7 @@ Requires Xcode and a `Developer ID Application` certificate. Without the certifi
 
 ```sh
 make test      # regression scripts
-make           # build the app and the preference pane into build/
+make           # build the app and the preference pane into build.noindex/
 make install   # install into /Library/PreferencePanes and start Jitouch
 ```
 

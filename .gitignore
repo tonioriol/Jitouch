@@ -1,7 +1,7 @@
 project.xcworkspace
 xcuserdata
 /prefpane/Jitouch.app
-/build
+/build.noindex
 .DS_Store
 /Config/Local.xcconfig
 
